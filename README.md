@@ -14,14 +14,13 @@ Convolutional Neural Network built in PyTorch to classify emoji images into five
 ## Approach
 **Data pipeline**
 * Random split into training, validation and (in early stages) testing subsets
-* Images and labels converted to tensors and wrapped in `DataLoader`s
+* Images and labels converted to tensors and wrapped in `DataLoaders`
 * Custom `AugmentedDataset` (subclass of `torch.utils.data.Dataset`) that applies a transform on the fly, simulating a much larger training set
 
 **Data augmentation**
 * Horizontal and vertical flips
 * Random rotations and translations
 * Brightness and contrast changes
-* Transformations kept mild so augmented images stay close to the original appearance
 <p align = "center">
   <img width="640" height="365" alt="Normal emojis" src="https://github.com/user-attachments/assets/bab784bc-19ea-4570-b7ce-69ce453b7dc8" />
   <img width="640" height="365" alt="Data augmentation" src="https://github.com/user-attachments/assets/0f69a167-e256-4d15-a43d-bb809b3a879b" />
@@ -35,7 +34,7 @@ Convolutional Neural Network built in PyTorch to classify emoji images into five
 
 **Training**
 * Loss: `CrossEntropyLoss`
-* Optimizer: Adam, which works better than SGD on small datasets
+* Optimizer: `Adam`, which works better than SGD on small datasets
 * Scheduler: `CosineAnnealingLR`, to lower the learning rate as the model converges
 * 75 epochs, the point at which the validation loss stabilizes
 * The model with the lowest validation loss is kept, so any late overfitting does not affect the final result
@@ -43,9 +42,9 @@ Convolutional Neural Network built in PyTorch to classify emoji images into five
 * Training and validation loss curves are plotted at the end of each run
 
 ## Results
-* Validation loss close to **0.1** in the best runs (0.1071 in the best recorded one)
+* Validation loss close to **0.1** in its best runs (0.1071 in the best recorded one)
 * **~95% accuracy** on an external test set
-* Results vary between runs (validation loss around 0.3 in the worst cases, with some overfitting), because both the train/validation split and the data augmentation are random
+* Results vary across runs due to the random train/validation split and data augmentation, with validation loss reaching around 0.3 in the worst cases and some degree of overfitting
 <p align = "center">
   <img width="620" height="472" alt="training and validation loss" src="https://github.com/user-attachments/assets/5182b2c6-2bed-4158-b4c3-0ed02b8de539" />
 </p>
