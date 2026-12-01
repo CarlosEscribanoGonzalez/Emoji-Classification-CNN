@@ -3,7 +3,7 @@
 * **Context:** Master's Degree Project
 
 ## Overview
-Convolutional Neural Network built in PyTorch to classify emoji images into five categories: airplanes, birds, boats, rabbits and felines. The dataset is small and the final test set is private, so the focus of the project is on reducing overfitting and training a network that generalizes rather than memorizes.
+**Convolutional Neural Network** built with PyTorch to classify emoji images into five categories: airplanes, birds, boats, rabbits and felines. The dataset is small and the final test set is private, so the focus of the project is on reducing overfitting and training a network that generalizes rather than memorizes.
 
 ## Problem
 * Input: small emoji images with three color channels
